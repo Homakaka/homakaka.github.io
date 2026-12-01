@@ -5,7 +5,7 @@ title = "Publications"
   list = "never"
 +++
 
-**[ISCA26]** Jumin Kim\*, Seungmin Baek\*, Hwayong Nam, **Minbok Wi**, Nam Sung Kim, Jung Ho Ahn, ["PVAC: A RowHammer Mitigation Architecture Exploiting Per-victim-row Counting,"]() ISCA, 2026 (\*co-first author)
+**[ISCA26]** Jumin Kim\*, Seungmin Baek\*, Hwayong Nam, **Minbok Wi**, Nam Sung Kim, Jung Ho Ahn, ["PVAC: A RowHammer Mitigation Architecture Exploiting Per-victim-row Counting,"](https://doi.org/10.1109/ISCA66397.2026.00114) ISCA, 2026 (\*co-first author)
 
 **[Access26]** **Minbok Wi\***, Wanju Doh\*, Seungmin Baek, Seonyong Park, Mattan Erez, Jung Ho Ahn, ["Sudoku: Refining DRAM Address Mapping through Advanced Timing and Configuration Analysis,"](https://ieeexplore.ieee.org/document/11443109) IEEE Access, 2026 (\*co-first author)
 

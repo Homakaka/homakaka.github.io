@@ -45,8 +45,14 @@
     .col:first-child { margin-left: auto; }
     .col:last-child { margin-right: auto; border-right: 0; }
 
-    .col--nav { flex-basis: 232px; }
+    /* Four panes: nav | photo | about + research | publications. */
+    .col--nav { flex-basis: 240px; }
     .col--photo { flex-basis: clamp(230px, 20vw, 290px); }
+    .col--main { flex-basis: clamp(300px, 28vw, 400px); }
+    .col--pubs { flex-basis: clamp(320px, 30vw, 440px); }
+
+    /* Sections stacked inside one pane. */
+    .stack + .stack { margin-top: 2.6rem; }
 
     /* Generic headings inside markdown content. Declared before the explicit
        h1.nav-name / h2.col-title rules, which share its specificity and must
@@ -81,9 +87,24 @@
     #col-research li::before { content: "-\00a0"; color: var(--muted); }
 
     /* leftmost nav pane */
+    .nav { font-size: 16px; }
+
+    /* Only shown on narrow screens, where the nav collapses. */
+    .menu-toggle {
+      display: none;
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover { color: var(--muted); }
+
     h1.nav-name {
       margin: 0 0 1.7rem;
-      font-size: inherit;
+      font-size: 22px;
       font-weight: 700;
       line-height: 1.4;
     }
@@ -123,7 +144,7 @@
       border: 0;
       background: none;
       font: inherit;
-      font-size: 16px;
+      font-size: 20px;
       line-height: 1;
       color: var(--muted);
       text-align: left;
@@ -132,7 +153,7 @@
 
     .invert:hover { color: var(--fg); }
 
-    .copyright { margin: 0; color: var(--muted); font-size: 12px; }
+    .copyright { margin: 0; color: var(--muted); font-size: 13px; }
 
     .photo { display: block; width: 100%; height: auto; }
 
@@ -186,15 +207,47 @@
 
       .col:first-child, .col:last-child { margin: 0; }
       .col:last-child { border-bottom: 0; }
+
+      /* Nav becomes a compact sticky bar; its body opens from "Menu". */
+      .col--nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        background: var(--bg);
+      }
+
+      .nav-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      h1.nav-name { margin: 0; font-size: 18px; }
+      .nav-name br { display: none; }
+
+      .menu-toggle { display: block; }
+
+      .nav-body { padding-top: 1.4rem; }
+
+      /* Collapse only once the script has run, so the links stay
+         reachable without JavaScript. */
+      .nav.can-collapse:not(.is-open) .nav-body { display: none; }
     }
   </style>
 </head>
 
 <body>
   <div class="canvas">
-    <nav class="col col--nav">
-      <h1 class="nav-name"><a href="{{ "/" | relURL }}"><span lang="ko">위민복</span><br>Minbok Wi</a></h1>
+    <nav class="col col--nav nav">
+      <div class="nav-head">
+        <h1 class="nav-name"><a href="{{ "/" | relURL }}"><span lang="ko">위민복</span> <br>Minbok Wi</a></h1>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="nav-body" aria-expanded="false">Menu</button>
+      </div>
 
+      <div class="nav-body" id="nav-body">
       <div class="nav-section">
         <button type="button" class="tab" id="blog-tab" aria-controls="blog-list" aria-expanded="false">Blog</button>
         {{ $posts := where .Site.RegularPages "Type" "blog" }}
@@ -221,6 +274,7 @@
         <button type="button" class="invert" id="invert" aria-label="Switch black / white" title="Switch black / white">&#9680;</button>
         <p class="copyright">&copy; {{ now.Format "2006" }} {{ .Site.Copyright | default .Site.Title }}</p>
       </div>
+      </div>
     </nav>
 
     <section class="col col--photo" id="col-photo">
@@ -228,17 +282,19 @@
       <img class="photo" src="/images/MtHalla.jpeg" alt="Minbok Wi">
     </section>
 
-    <section class="col" id="col-about">
+    <div class="col col--main">
+    <section class="stack" id="col-about">
       <h2 class="col-title">About</h2>
       {{ with .Site.GetPage "/about" }}{{ .Content }}{{ end }}
     </section>
 
-    <section class="col" id="col-research">
+    <section class="stack" id="col-research">
       <h2 class="col-title">Research</h2>
       {{ with .Site.GetPage "/research" }}{{ .Content }}{{ end }}
     </section>
+    </div>
 
-    <section class="col" id="col-pubs">
+    <section class="col col--pubs" id="col-pubs">
       <h2 class="col-title">Publications</h2>
       {{ with .Site.GetPage "/publications" }}{{ .Content }}{{ end }}
     </section>
@@ -247,6 +303,18 @@
   <script>
     (function () {
       var root = document.documentElement;
+
+      var nav = document.querySelector('.col--nav');
+      var menuToggle = document.getElementById('menu-toggle');
+      if (nav && menuToggle) {
+        nav.classList.add('can-collapse');
+        menuToggle.addEventListener('click', function () {
+          var open = !nav.classList.contains('is-open');
+          nav.classList.toggle('is-open', open);
+          menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          menuToggle.textContent = open ? 'Close' : 'Menu';
+        });
+      }
 
       var blogTab = document.getElementById('blog-tab');
       var blogList = document.getElementById('blog-list');
