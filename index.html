@@ -160,8 +160,14 @@
     .col:first-child { margin-left: auto; }
     .col:last-child { margin-right: auto; border-right: 0; }
 
-    .col--nav { flex-basis: 232px; }
+     
+    .col--nav { flex-basis: 240px; }
     .col--photo { flex-basis: clamp(230px, 20vw, 290px); }
+    .col--main { flex-basis: clamp(300px, 28vw, 400px); }
+    .col--pubs { flex-basis: clamp(320px, 30vw, 440px); }
+
+     
+    .stack + .stack { margin-top: 2.6rem; }
 
      
     .col h1, .col h2, .col h3, .col h4 {
@@ -194,9 +200,24 @@
     #col-research li::before { content: "-\00a0"; color: var(--muted); }
 
      
+    .nav { font-size: 16px; }
+
+     
+    .menu-toggle {
+      display: none;
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover { color: var(--muted); }
+
     h1.nav-name {
       margin: 0 0 1.7rem;
-      font-size: inherit;
+      font-size: 22px;
       font-weight: 700;
       line-height: 1.4;
     }
@@ -236,7 +257,7 @@
       border: 0;
       background: none;
       font: inherit;
-      font-size: 16px;
+      font-size: 20px;
       line-height: 1;
       color: var(--muted);
       text-align: left;
@@ -245,7 +266,7 @@
 
     .invert:hover { color: var(--fg); }
 
-    .copyright { margin: 0; color: var(--muted); font-size: 12px; }
+    .copyright { margin: 0; color: var(--muted); font-size: 13px; }
 
     .photo { display: block; width: 100%; height: auto; }
 
@@ -299,15 +320,46 @@
 
       .col:first-child, .col:last-child { margin: 0; }
       .col:last-child { border-bottom: 0; }
+
+       
+      .col--nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        background: var(--bg);
+      }
+
+      .nav-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      h1.nav-name { margin: 0; font-size: 18px; }
+      .nav-name br { display: none; }
+
+      .menu-toggle { display: block; }
+
+      .nav-body { padding-top: 1.4rem; }
+
+       
+      .nav.can-collapse:not(.is-open) .nav-body { display: none; }
     }
   </style>
 </head>
 
 <body>
   <div class="canvas">
-    <nav class="col col--nav">
-      <h1 class="nav-name"><a href="/"><span lang="ko">위민복</span><br>Minbok Wi</a></h1>
+    <nav class="col col--nav nav">
+      <div class="nav-head">
+        <h1 class="nav-name"><a href="/"><span lang="ko">위민복</span> <br>Minbok Wi</a></h1>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="nav-body" aria-expanded="false">Menu</button>
+      </div>
 
+      <div class="nav-body" id="nav-body">
       <div class="nav-section">
         <button type="button" class="tab" id="blog-tab" aria-controls="blog-list" aria-expanded="false">Blog</button>
         
@@ -336,6 +388,7 @@
         <button type="button" class="invert" id="invert" aria-label="Switch black / white" title="Switch black / white">&#9680;</button>
         <p class="copyright">&copy; 2026 Minbok Wi</p>
       </div>
+      </div>
     </nav>
 
     <section class="col col--photo" id="col-photo">
@@ -343,7 +396,8 @@
       <img class="photo" src="/images/MtHalla.jpeg" alt="Minbok Wi">
     </section>
 
-    <section class="col" id="col-about">
+    <div class="col col--main">
+    <section class="stack" id="col-about">
       <h2 class="col-title">About</h2>
       <p>Hello! I&rsquo;m Minbok Wi (<span lang="ko">위민복</span>).</p>
 <p>I am a Staff Engineer in the AP Architecture Group (MX Division) at Samsung Electronics. As
@@ -359,7 +413,7 @@ centered on the security, reliability, and characterization of DRAM-based memory
 
     </section>
 
-    <section class="col" id="col-research">
+    <section class="stack" id="col-research">
       <h2 class="col-title">Research</h2>
       <p>My work spans <strong>computer architecture, memory architecture &amp; systems, and hardware security &amp; reliability</strong>.</p>
 <ul>
@@ -370,10 +424,11 @@ centered on the security, reliability, and characterization of DRAM-based memory
 <p>Full publication record on <a href="https://scholar.google.com/citations?user=3f75zVUAAAAJ">Google Scholar</a>.</p>
 
     </section>
+    </div>
 
-    <section class="col" id="col-pubs">
+    <section class="col col--pubs" id="col-pubs">
       <h2 class="col-title">Publications</h2>
-      <p><strong>[ISCA26]</strong> Jumin Kim*, Seungmin Baek*, Hwayong Nam, <strong>Minbok Wi</strong>, Nam Sung Kim, Jung Ho Ahn, <a href="">&ldquo;PVAC: A RowHammer Mitigation Architecture Exploiting Per-victim-row Counting,&rdquo;</a> ISCA, 2026 (*co-first author)</p>
+      <p><strong>[ISCA26]</strong> Jumin Kim*, Seungmin Baek*, Hwayong Nam, <strong>Minbok Wi</strong>, Nam Sung Kim, Jung Ho Ahn, <a href="https://doi.org/10.1109/ISCA66397.2026.00114">&ldquo;PVAC: A RowHammer Mitigation Architecture Exploiting Per-victim-row Counting,&rdquo;</a> ISCA, 2026 (*co-first author)</p>
 <p><strong>[Access26]</strong> <strong>Minbok Wi*</strong>, Wanju Doh*, Seungmin Baek, Seonyong Park, Mattan Erez, Jung Ho Ahn, <a href="https://ieeexplore.ieee.org/document/11443109">&ldquo;Sudoku: Refining DRAM Address Mapping through Advanced Timing and Configuration Analysis,&rdquo;</a> IEEE Access, 2026 (*co-first author)</p>
 <p><strong>[ASPLOS26]</strong> <strong>Minbok Wi</strong>, Yoonyul Yoo, Yoojin Kim, Jaeho Shin, Jumin Kim, Yesin Ryu, Saeid Gorgin, Jung Ho Ahn, Jungrae Kim, <a href="https://dl.acm.org/doi/10.1145/3779212.3790213">&ldquo;RowArmor: Efficient and Comprehensive Protection Against DRAM Disturbance Attacks,&rdquo;</a> ASPLOS, 2026 [<strong>Best Paper Honorable Mention</strong>]</p>
 <p><strong>[HPCA26]</strong> Chihun Song, Austin Antony Cruz, Michael Jaemin Kim, <strong>Minbok Wi</strong>, Gaohan Ye, Kyungsan Kim, Sangyeol Lee, Jung Ho Ahn, and Nam Sung Kim, <a href="https://ieeexplore.ieee.org/abstract/document/11408527">&ldquo;ReScue: Reliable and Secure CXL Memory,&rdquo;</a> HPCA, 2026</p>
@@ -393,6 +448,18 @@ centered on the security, reliability, and characterization of DRAM-based memory
   <script>
     (function () {
       var root = document.documentElement;
+
+      var nav = document.querySelector('.col--nav');
+      var menuToggle = document.getElementById('menu-toggle');
+      if (nav && menuToggle) {
+        nav.classList.add('can-collapse');
+        menuToggle.addEventListener('click', function () {
+          var open = !nav.classList.contains('is-open');
+          nav.classList.toggle('is-open', open);
+          menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          menuToggle.textContent = open ? 'Close' : 'Menu';
+        });
+      }
 
       var blogTab = document.getElementById('blog-tab');
       var blogList = document.getElementById('blog-list');
